@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+ZDMF (Zion Deaf Ministry Fellowship) Church – Website
+=====================================================
 
-## Getting Started
+Modern, responsive Next.js website for ZDMF Church with sections and pages for About, Locations, Upcoming Worship, Gallery, Videos, Give, and Contact. Built with the App Router, TypeScript, and Tailwind CSS.
 
-First, run the development server:
+Quick Start (macOS)
+-------------------
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Project Structure
+-----------------
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- app/: App Router pages and routes
+	- page.tsx: One-page landing with all sections (hero, about, locations, worship, gallery, videos, give, contact)
+	- about/, locations/, worship/, gallery/, videos/, give/, contact/: Dedicated pages
+- components/: UI components for each section, header, footer, cards
+- content/: Edit site content (church info, locations, events, media)
 
-## Learn More
+Edit Content
+------------
 
-To learn more about Next.js, take a look at the following resources:
+- Church details: src/content/church.ts
+- Locations: src/content/locations.ts
+- Upcoming services: src/content/events.ts
+- Gallery & videos: src/content/media.ts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Notes
+-----
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Contact form uses a mailto: link (no backend). Replace contact@zdmf.example in `ContactForm.tsx`.
+- Gallery uses Unsplash images. You can replace with your own; update `next.config.ts` to allow domains.
+- Give links are placeholders. Replace with your real PayPal URL and bank/UPI details.
 
-## Deploy on Vercel
+Scripts
+-------
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev`: Start dev server
+- `npm run build`: Production build
+- `npm start`: Run production build
